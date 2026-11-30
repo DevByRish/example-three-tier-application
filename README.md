@@ -26,6 +26,8 @@ The app is a simple task manager (to-do list) that demonstrates how the three ti
 
 ### Start the stack
 
+Docker Compose starts the web, API, and database together:
+
 ```bash
 docker compose up --build
 ```
