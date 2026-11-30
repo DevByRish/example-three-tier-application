@@ -86,6 +86,20 @@ src/
     └── outputs.tf
 ```
 
+## Project layout
+
+### `src/api/`
+Express REST API server that handles all business logic and database queries. Exposes endpoints for task management (`/tasks`, `/health`). Connects to PostgreSQL via a connection pool and validates all incoming request bodies. Runs on port 3001 (internal to Docker Compose, not exposed to the host).
+
+### `src/web/`
+Next.js 16 frontend with React 19 and Tailwind CSS. Implements a task manager UI with server-side rendering and server actions for mutations. Fetches data from the API and displays a to-do list with add, toggle, and completion tracking. Runs on port 3000 and is the only service exposed to the host browser.
+
+### `src/db/`
+Database schema and migrations managed by node-pg-migrate. Contains all migration files in `migrations/` that define the PostgreSQL schema (e.g., the `tasks` table). The `migrate` service in Docker Compose runs these migrations automatically on startup before the API starts.
+
+### `src/infrastructure/`
+Terraform configuration for deploying the entire stack to Google Cloud Platform. Provisions a VPC, Cloud SQL PostgreSQL instance, Cloud Run services for the API and web frontend, Secret Manager for database credentials, and IAM bindings. Allows reproducible, infrastructure-as-code deployments to GCP.
+
 ## Deploying to GCP
 
 The `src/infrastructure/` directory contains Terraform that provisions:
