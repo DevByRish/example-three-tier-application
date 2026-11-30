@@ -26,6 +26,8 @@ The app is a simple task manager (to-do list) that demonstrates how the three ti
 
 ### Start the stack
 
+Make sure Docker is running before starting Docker Compose.
+
 ```bash
 docker compose up --build
 ```
