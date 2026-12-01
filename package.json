@@ -1,0 +1,1 @@
+{"name":"forge-verification-fixture","private":true,"scripts":{"typecheck":"node -e \"const a=require('fs').existsSync('BREAK'); console.log(a ? 'fixture: BREAK exists' : 'fixture: verification passed'); process.exit(a?1:0)\""}}
