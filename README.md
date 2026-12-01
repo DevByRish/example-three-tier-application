@@ -66,6 +66,48 @@ The API is not exposed directly, but you can reach it through the web container 
 | POST | `/tasks` | Create a task (`{ "title": "..." }`) |
 | PATCH | `/tasks/:id` | Update a task (`{ "completed": true }` or `{ "title": "..." }`) |
 
+## Troubleshooting
+
+### Web service fails to start or shows connection errors
+
+The web service depends on the API being available. If you see `ECONNREFUSED` or similar errors in the web logs, check that:
+
+- The API service started successfully (`docker compose logs api`)
+- The `API_URL` environment variable is set correctly (`http://api:3001`)
+- The API container is healthy and responding to requests
+
+The web service will retry connections, but if the API never starts, the web tier will fail. Check `docker compose ps` to see the status of all services.
+
+### Cannot reach the API from the host machine
+
+The API runs on port 3001 but is **not exposed** to the host — only the web service (port 3000) is published. This is intentional: all external traffic goes through the web tier.
+
+To test the API directly:
+
+```bash
+# From inside the web container
+docker compose exec web curl http://api:3001/health
+
+# Or temporarily expose the API port by adding to docker-compose.yml:
+#   api:
+#     ports:
+#       - "3001:3001"
+```
+
+### PostgreSQL container is unhealthy or migrations fail
+
+The postgres service has a healthcheck that runs `pg_isready -U app -d app` every 5 seconds with 5 retries. If it stays unhealthy:
+
+- Check the postgres logs: `docker compose logs postgres`
+- Ensure port 5432 is not already in use on your host
+- Verify the `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` environment variables match what the migrate and api services expect
+
+If migrations fail, the migrate service will restart (up to Docker's restart policy limit). Common causes:
+
+- The database is not yet healthy when migrate starts (should be prevented by `depends_on` with `service_healthy`)
+- A migration file has a syntax error
+- A migration was already partially applied and left the schema in an inconsistent state (check `pgmigrations` table)
+
 ## Project structure
 
 ```
