@@ -24,6 +24,10 @@ The app is a simple task manager (to-do list) that demonstrates how the three ti
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine + Compose plugin)
 
+### Quick Start
+
+External traffic reaches the web tier on port 3000; the API is internal to the Docker network and runtime configuration is supplied via environment variables in `docker-compose.yml`.
+
 ### Start the stack
 
 ```bash
