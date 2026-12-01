@@ -37,7 +37,7 @@ This starts four services in order:
 3. **api** — Express API on port 3001 (internal only)
 4. **web** — Next.js frontend on port 3000 (exposed to host)
 
-Once running, open [http://localhost:3000](http://localhost:3000).
+Once running, the web UI is reachable at [http://localhost:3000](http://localhost:3000).
 
 ### Stop and clean up
 
