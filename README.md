@@ -39,6 +39,8 @@ This starts four services in order:
 
 Once running, open [http://localhost:3000](http://localhost:3000).
 
+From other containers, PostgreSQL is reached by its Compose service name `postgres` (e.g., `postgres://app:app@postgres:5432/app`).
+
 ### Stop and clean up
 
 ```bash
