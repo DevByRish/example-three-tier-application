@@ -37,6 +37,8 @@ This starts four services in order:
 3. **api** — Express API on port 3001 (internal only)
 4. **web** — Next.js frontend on port 3000 (exposed to host)
 
+The PostgreSQL service is internal to the Docker Compose network and not exposed to the host.
+
 Once running, open [http://localhost:3000](http://localhost:3000).
 
 ### Stop and clean up
