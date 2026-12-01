@@ -57,7 +57,7 @@ docker compose up --build
 
 ### API endpoints
 
-The API is not exposed directly, but you can reach it through the web container or by temporarily mapping its port:
+The API is internal to the Docker Compose network and not exposed to the host. All external traffic flows through the web tier.
 
 | Method | Path | Description |
 |--------|------|-------------|
