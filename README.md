@@ -20,6 +20,8 @@ The app is a simple task manager (to-do list) that demonstrates how the three ti
 
 ## Running locally with Docker Compose
 
+For local development, start the stack with Docker Compose.
+
 ### Prerequisites
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine + Compose plugin)
